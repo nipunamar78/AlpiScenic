@@ -1,0 +1,41 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.2'
+        classpath 'com.google.gms:google-services:4.4.2'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+ext.mapboxNavigationEnabled = providers.gradleProperty('MAPBOX_NAVIGATION').orElse('false').get().toBoolean()
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        if (rootProject.ext.mapboxNavigationEnabled) {
+            maven {
+                url = uri('https://api.mapbox.com/downloads/v2/releases/maven')
+                authentication { basic(BasicAuthentication) }
+                credentials {
+                    username = 'mapbox'
+                    password = providers.gradleProperty('MAPBOX_DOWNLOADS_TOKEN').get()
+                }
+                content { includeGroupByRegex 'com\\.mapbox(\\..*)?' }
+            }
+        }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

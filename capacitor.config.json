@@ -1,0 +1,6 @@
+{
+  "appId": "app.alpiscenic.explorer",
+  "appName": "AlpiScenic",
+  "webDir": "dist",
+  "android": { "adjustMarginsForEdgeToEdge": "auto" }
+}

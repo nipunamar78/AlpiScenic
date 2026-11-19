@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AlpiScenic</string>
+    <string name="title_activity_main">AlpiScenic</string>
+    <string name="package_name">app.alpiscenic.explorer</string>
+    <string name="custom_url_scheme">app.alpiscenic.explorer</string>
+</resources>
