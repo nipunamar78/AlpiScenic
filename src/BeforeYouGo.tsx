@@ -46,7 +46,7 @@ function NotePanel({p,date}:{p:ScenicLocation;date:string}) {
     <label className="field-label">Connection buffer (min)<input type="number" min="0" max="1440" value={r.buffer} onChange={e=>schedule({buffer:e.target.value})}/></label>
     <label className="field-label">Last bus or downhill lift (same day)<input type="time" value={r.last} onChange={e=>schedule({last:e.target.value,confirmed:false})}/></label>
     <label><input type="checkbox" disabled={!r.last} checked={r.confirmed} onChange={e=>schedule({confirmed:e.target.checked})}/> I checked this departure with the operator for {date}</label><p role="status">{returnCheck(r)}</p>
-    <small>Personal notes stay in this browser and are included in the downloaded card. Keep it private.</small><button className="primary" onClick={download}><Download size={16}/>Download offline card</button><p role="status">{message}</p></>
+    <small>Personal notes stay in this browser unless you explicitly save a public GitHub plan. They are also included in the downloaded card.</small><button className="primary" onClick={download}><Download size={16}/>Download offline card</button><p role="status">{message}</p></>
 }
 export default function BeforeYouGo({p}:{p:ScenicLocation}){
   const key=`alpiscenic.field.date.${p.id}`

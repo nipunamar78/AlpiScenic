@@ -3,6 +3,8 @@ name: Deploy AlpiScenic to GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'shared-plans/**'
   workflow_dispatch:
 
 permissions:

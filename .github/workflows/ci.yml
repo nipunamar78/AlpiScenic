@@ -3,6 +3,8 @@ name: Build and test AlpiScenic
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'shared-plans/**'
   pull_request:
 
 permissions:
