@@ -36,9 +36,11 @@ Bookmark routes from the atlas, then open **My itinerary** to order days, compar
 
 ### Save a plan across devices
 
-Under **My itinerary → Save or load across devices**, choose a unique plan name and save a snapshot to GitHub. Saving requires a GitHub fine-grained personal access token for this repository with **Contents: read and write** permission; this permission can modify repository files, so keep the token private and use an expiration. It is held in page memory only, never stored by the app. Loading a public plan on another device only requires its name. Load replaces that device's itinerary, parking, visit dates and checklist notes; export local data first if needed. Saving and loading are manual and require internet access; normal local/offline use is unchanged. If a cloud plan changes on another device, load it before saving again. Each save is a commit to `shared-plans/` and does not redeploy the app.
+Under **My itinerary → Save or load across devices**, choose a unique plan name and save a snapshot to GitHub. Saving requires a GitHub fine-grained personal access token for this repository with **Contents: read and write** permission; this permission can modify repository files, so keep the token private and use an expiration. It is held in page memory only, never stored by the app. Loading a public plan on another device normally only requires its name; if GitHub rate-limits public requests, enter a token to load. Load replaces that device's itinerary, parking, visit dates and checklist notes; export local data first if needed and close other app tabs before loading. Saving and loading are manual and require internet access; normal local/offline use is unchanged. If a cloud plan changes on another device, load it before saving again. Each save is a commit to `shared-plans/` and does not redeploy the app; pull those commits before pushing other changes from a local checkout.
 
 **Cloud snapshots and their Git history are public.** They include checklist notes and booking references. Do not upload sensitive information; deleting a snapshot does not remove its history. Travel comparison inputs are not included.
+
+The public `example-plan` snapshot contains no personal data. Loading it replaces the current device's saved plan with an empty plan.
 
 ## Travel data and connectivity
 
