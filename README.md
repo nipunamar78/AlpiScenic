@@ -2,7 +2,9 @@
 
 **Android:** [Build the APK and install it on your phone](./ANDROID_SETUP.md).
 
-**Web hosting:** Serve the contents of `dist` from an HTTPS host. If deploying to a project subpath such as `/AlpiScenic/` on GitHub Pages, set `GITHUB_PAGES_BASE=/AlpiScenic/` in the build environment before running `npm run build`. GitHub Pages must be enabled and configured separately. Set `VITE_MAPBOX_PUBLIC_TOKEN` in the build environment to include Mapbox maps. TollGuru credentials are not used in a static deployment; online price quotes require the separately hosted, authenticated quote API described below.
+**Web hosting:** The site is deployed at [nipunamar78.github.io/AlpiScenic](https://nipunamar78.github.io/AlpiScenic/) using GitHub Pages. Pushes to `main` run tests and deploy automatically; the deployment can also be started manually from the Actions tab. To enable Mapbox on this deployment, set the repository Actions variable `VITE_MAPBOX_PUBLIC_TOKEN` to a public `pk.` token. Without it, the local schematic map is used. TollGuru credentials are not used in this static deployment; online price quotes require the separately hosted, authenticated quote API described below.
+
+For other HTTPS hosting, serve `dist`. When building for a subpath, set `GITHUB_PAGES_BASE` to that path with leading and trailing slashes (for example, `/AlpiScenic/`).
 
 **Mapbox:** The planning map uses Mapbox GL JS with the Outdoors style. Set `VITE_MAPBOX_PUBLIC_TOKEN` to a public `pk.` token in `.env.local` and restart Vite (rebuild for Android). Without a token, network access or WebGL support, the app offers a local schematic with selectable pins instead of a street map. Android GPS/voice guidance still uses the separate native SDK. See [Mapbox setup](./ANDROID_SETUP.md#optional-mapbox-driving-navigation).
 
