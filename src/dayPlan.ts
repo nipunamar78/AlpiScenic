@@ -34,7 +34,8 @@ export function returnCheck(r:ReturnPlan) {
   const start=clock(r.start),last=clock(r.last),duration=Number(r.minutes),buffer=Number(r.buffer)
   if(start===null||!r.minutes.trim()||!r.buffer.trim()||!Number.isInteger(duration)||duration<=0||duration>1440||!Number.isInteger(buffer)||buffer<0||buffer>1440)return 'Enter a start time, route duration and connection buffer (up to 1440 minutes each).'
   const end=start+duration+buffer
-  const time=`${String(Math.floor(end/60)%24).padStart(2,'0')}:${String(end%60).padStart(2,'0')}${end>=1440?' (next day)':''}`
+  const daysLater=Math.floor(end/1440)
+  const time=`${String(Math.floor(end/60)%24).padStart(2,'0')}:${String(end%60).padStart(2,'0')}${daysLater===1?' (next day)':daysLater>1?` (${daysLater} days later)`:''}`
   if(!r.confirmed||last===null)return `Ready at ${time}. Last service not confirmed for this date.`
   const slack=last-end
   return `Ready at ${time}. ${slack<0?`Misses the entered last service by ${-slack} min.`:`${slack} min before the entered last service.`}`

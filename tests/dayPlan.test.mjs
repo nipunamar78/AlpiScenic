@@ -20,4 +20,6 @@ test('same-day return needs confirmation and includes route and transfer buffer'
   assert.match(returnCheck({...r,confirmed:true}),/30 min before/)
   assert.match(returnCheck({...r,last:'15:10',confirmed:true}),/Misses.*20 min/)
   assert.match(returnCheck({...r,start:'23:00',confirmed:true}),/next day.*Misses/)
+  assert.match(returnCheck({...r,start:'23:00',minutes:'1440',buffer:'1440',confirmed:true}),/23:00 \(2 days later\).*Misses/)
+  assert.match(returnCheck({...r,start:'00:00',minutes:'1440',buffer:'0'}),/00:00 \(next day\)/)
 })

@@ -55,6 +55,7 @@ export const checks = ['Access','Reservations','Guest Pass'] as const
 export type Check = typeof checks[number]
 export type DayNote = { checked:Partial<Record<Check,boolean>>; checkedAt?:Partial<Record<Check,string>>;returnPlan?:ReturnPlan; reference:string; connection:string }
 export function newNote():DayNote {return {checked:{},reference:'',connection:''}}
+export function accessSource(id:string){const {source,url}=guides[id];return {source,url}}
 export function advice(id:string,date:string) {
   const g=guides[id], month=Number(date.slice(5,7))
   return {source:g.source,url:g.url,items:{Access:month>=6&&month<=9?g.summer:g.other,Reservations:g.booking,'Guest Pass':g.pass}}

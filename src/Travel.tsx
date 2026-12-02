@@ -9,11 +9,13 @@ export function Directory({stays}:{stays:boolean}){return <section className="se
   <div className="info-grid">{stays?BUDGET_ACCOMMODATIONS.map(a=><article className="info-card" key={a.id}><BedDouble/><small>{a.type}</small><h3>{a.name}</h3><p>{a.town}</p><strong>{a.pricePerNight}</strong><p>{a.bookingNote}</p>{a.guestPassIncluded&&<p className="tag">Ask host about Guest Pass</p>}<Out href={a.bookingUrl}>Booking information</Out></article>):Object.values(CABLE_CARS).map(c=><article className="info-card" key={c.name}><CableCar/><small>Mountain cableway</small><h3>{c.name}</h3><p>{c.valleyStation} → {c.mountainStation}</p><dl><dt>Return estimate</dt><dd>{c.roundTripPrice}</dd><dt>One way</dt><dd>{c.oneWayPrice}</dd><dt>Typical season</dt><dd>{c.season}</dd></dl><p>Discount to confirm: {c.discountNote}</p><Out href={c.bookingUrl}>Operator booking</Out></article>)}</div></section>}
 
 type Geocode = {name:string;latitude:number;longitude:number;country?:string}
-export function Travel({initial,originIndex}:{initial:string;originIndex:number}) {
-  const [destination,setDestination]=useState(initial),[origin,setOrigin]=useState(origins[originIndex]),[input,setInput]=useState(''),[results,setResults]=useState<Geocode[]>([]),[feedback,setFeedback]=useState('')
+export type TravelSelection={destination:string;originIndex?:number}
+export function Travel({selection}:{selection:TravelSelection|null}) {
+  const [destination,setDestination]=useState(places[0].id),[origin,setOrigin]=useState(origins[0]),[input,setInput]=useState(''),[results,setResults]=useState<Geocode[]>([]),[feedback,setFeedback]=useState('')
   const controller=useRef<AbortController|null>(null)
   const [count,setCount]=useState(2)
   useEffect(()=>()=>controller.current?.abort(),[])
+  useEffect(()=>{if(selection){controller.current?.abort();setResults([]);setFeedback('');setDestination(selection.destination);if(selection.originIndex!==undefined)setOrigin(origins[selection.originIndex])}},[selection])
   const dest=places.find(p=>p.id===destination)??places[0], e=estimate(origin,dest)
   async function find(ev:React.FormEvent){ev.preventDefault();controller.current?.abort();setResults([]);const q=input.trim();if(!q)return
     const known=origins.find(o=>o.name.toLowerCase().includes(q.toLowerCase()));if(known){setOrigin(known);setFeedback('');return}

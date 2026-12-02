@@ -1,4 +1,5 @@
 import { SCENIC_LOCATIONS, type ScenicLocation } from './data/dolomitesData.ts'
+import {toCents} from './money.ts'
 
 export const places = SCENIC_LOCATIONS
 export const names: Record<string,string> = {
@@ -37,10 +38,11 @@ export const tiers = [
 export function budget(days:ScenicLocation[], tier:number, pass:boolean, tolls:number) {
   const t=tiers[tier]
   return { Lodging:t.lodging*days.length, Food:t.food*days.length, 'Regional transit':pass?0:t.transit*days.length,
-    'Cable cars':days.reduce((a,p)=>a+(p.id==='seceda-ridgeline'?49:p.id==='alpe-di-siusi'?30:0),0), Tolls:tolls*days.length }
+    'Cable cars':days.reduce((a,p)=>a+(p.id==='seceda-ridgeline'?49:p.id==='alpe-di-siusi'?30:0),0), Tolls:toCents(tolls)*days.length/100 }
 }
 export type Origin = {name:string; lat:number; lon:number; steps:string[]; toll:string}
 export const origins:Origin[]=[
+  {name:'Reutlingen',lat:48.492,lon:9.212,steps:['From Reutlingen Hbf, look for a connection via Stuttgart to Munich','Continue via Innsbruck and the Brenner Pass to South Tyrol'],toll:'If travelling via Austria and the Brenner Pass, check vignette requirements, the Brenner section toll and Italian A22 tolls.'},
   {name:'Venice Marco Polo (VCE)',lat:45.505,lon:12.351,steps:['Airport bus to Mestre','Train via Verona to Bolzano'],toll:'A4 / A22: distance-based motorway tolls.'},
   {name:'Munich Hbf',lat:48.14,lon:11.56,steps:['EuroCity via Innsbruck and Brenner','Change at Fortezza or Bressanone for regional services'],toll:'Check Austrian motorway vignette, separate Brenner section toll and Italian A22.'},
   {name:'Innsbruck Hbf',lat:47.263,lon:11.401,steps:['Train over the Brenner Pass','Change at Fortezza or Bressanone for regional services'],toll:'Brenner section toll and Italian A22; a vignette may apply on approach roads.'},

@@ -2,7 +2,7 @@
 
 **Android:** [Build the APK and install it on your phone](./ANDROID_SETUP.md).
 
-**GitHub Pages:** deployment runs from `main` on every push via GitHub Actions. Add `VITE_MAPBOX_PUBLIC_TOKEN` as a repository Actions secret to include Mapbox maps in the hosted site. TollGuru credentials are not used in the static build; online price quotes require the separately hosted, authenticated quote API described below.
+**Web hosting:** Serve the contents of `dist` from an HTTPS host. If deploying to a project subpath such as `/AlpiScenic/` on GitHub Pages, set `GITHUB_PAGES_BASE=/AlpiScenic/` in the build environment before running `npm run build`. GitHub Pages must be enabled and configured separately. Set `VITE_MAPBOX_PUBLIC_TOKEN` in the build environment to include Mapbox maps. TollGuru credentials are not used in a static deployment; online price quotes require the separately hosted, authenticated quote API described below.
 
 **Mapbox:** The planning map uses Mapbox GL JS with the Outdoors style. Set `VITE_MAPBOX_PUBLIC_TOKEN` to a public `pk.` token in `.env.local` and restart Vite (rebuild for Android). Without a token, network access or WebGL support, the app offers a local schematic with selectable pins instead of a street map. Android GPS/voice guidance still uses the separate native SDK. See [Mapbox setup](./ANDROID_SETUP.md#optional-mapbox-driving-navigation).
 
@@ -19,17 +19,29 @@ npm run dev
 
 `npm test` checks the planning calculations and filters. `npm run build` type-checks and produces a static site in `dist`. Use `npm run preview` to serve that build locally.
 
-Bookmark routes from the atlas, then open **My itinerary** to order days, compare budgets and export a workbook, CSV, printable guide, presentation or Markdown. Saved route IDs stay in this browser; atlas filters are shareable through the URL. Workbook exports contain itinerary, budget and reservation sheets. CSV contains only the itinerary; use the print dialog's **Save as PDF** option for a PDF.
+## Install on your phone
+
+Open the deployed **HTTPS** site on your phone. The PWA is enabled in the production build, not in `npm run dev`. `npm run preview` works for testing on the same computer via `localhost`; opening a plain HTTP LAN IP on a phone does not enable service workers.
+
+- **Android (Chrome):** Open the browser menu and choose **Install app** or **Add to Home screen**, then confirm.
+- **iPhone (Safari):** Tap **Share → Add to Home Screen**, leave **Open as Web App** enabled if shown, then tap **Add**.
+
+Open AlpiScenic online once before travelling so it can download the app files. After that, the route atlas, saved itinerary and local planning tools can open offline. Live maps, online quotes, town search and external operator links still need a connection. For native Android driving guidance, use the [Android APK](./ANDROID_SETUP.md).
+
+When an app update is ready, choose **Update and reload** after finishing or exporting any in-progress comparison inputs. The update reloads this app and may reload other open app tabs; saved itinerary days, parking and checklist notes remain in browser storage. If you installed an earlier version without an update prompt, close all open AlpiScenic tabs and the installed app, then reopen it online to receive this update.
+
+Bookmark routes from the atlas, then open **My itinerary** to order days, compare budgets and export a workbook, CSV, printable guide, presentation or Markdown. Saved route IDs stay in this browser; atlas filters are shareable through the URL. Clear the search independently or use **Reset filters** to clear all active atlas filters. After removing a route, **Undo** restores its original position and parking choice; it remains available until the next itinerary or parking change or a page reload. Workbook exports contain itinerary, budget and reservation sheets. CSV contains only the itinerary; use the print dialog's **Save as PDF** option for a PDF. Exports label access information as unverified and include route-specific operator sources; check current rules before travel.
 
 ## Travel data and connectivity
 
-Every route has a **Before you go** checklist. Choose a visit date, check the linked sources, and mark access, reservation and Guest Pass items independently. Confirmation is by the traveller, not the operator or the app. Notes and confirmations are saved per route and date on this browser. From the atlas or a saved itinerary day, use **Download offline card** to save a standalone text file with the trailhead, bus, personal booking and return details, emergency number and snapshot time. The file works offline; the app itself is not cached for offline use. Store the file privately if it contains booking references.
+Every route has a **Before you go** checklist. Choose a visit date, check the linked sources, and mark access, reservation and Guest Pass items independently. Confirmation is by the traveller, not the operator or the app. Notes and confirmations are saved per route and date on this browser. From the atlas or a saved itinerary day, use **Download offline card** to save a standalone text file with the trailhead, bus, personal booking and return details, emergency number and snapshot time. The file works offline even without the app. Store the file privately if it contains booking references.
 
 Under **Getting there → Compare party costs**, enter fees for the selected approach and choose the number of people sharing one vehicle. Parking, fuel and tolls are counted once; fares, shuttle extras and optional route lift tickets are counted per person. Blank amounts are unknown; enter zero for a confirmed free or unused service. Group and per-person estimates are separate from the itinerary’s daily living budget.
+Selections and comparison inputs stay available while switching sections, but are not saved across a page reload. Changing the approach resets its comparison inputs.
 
 The six routes, three lifts and five lodging entries come from the supplied planning brief. Prices, seasons, pass coverage and access restrictions are not live operator data. Confirm details using the linked operators. The itinerary calculator excludes international fares and special shuttles; tolls are an editable allowance. The illustrated map is not a navigation aid; route details show total ascent and ordered landmarks rather than an invented elevation profile.
 
-**Route atlas → Trip planning map:** Toggle filtered routes, numbered saved itinerary days, lift areas, stay areas and an origin-to-destination approach. Select a route pin for its checklist and offline card; select a lift or stay for operator details. South Tyrol-wide farmstays are listed without a fabricated single pin. The approach line is schematic; the cost comparison opens with the selected endpoints.
+**Route atlas → Trip planning map:** Toggle filtered routes, numbered saved itinerary days, lift areas, stay areas and an origin-to-destination approach. Reutlingen is the default starting town in both the map and **Getting there**; you can choose a different origin. Select a route pin for its checklist and offline card; select a lift or stay for operator details. South Tyrol-wide farmstays are listed without a fabricated single pin. The approach line is schematic; the cost comparison opens with the selected endpoints.
 
 Mapbox serves the online style and tiles; its standard attribution and logo controls are enabled. Online map loads count toward your Mapbox account usage. Submitting a custom town search requests Open-Meteo Geocoding. Driving figures are estimates, not directions. Consult the operator for current transit times and access rules.
 The **Parking** map layer shows eight approximate visitor parking areas serving the six routes. Open a P marker or expand **Compare parking prices** to compare hourly, daily and unspecified-period estimates from the planning brief. A road toll is not treated as a parking price. Route checklists, offline cards and the party-cost comparison use the same parking directory. Parking prices and occupancy are not live; confirm rates and restrictions with the linked operator or local tourism office.

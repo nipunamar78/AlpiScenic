@@ -13,3 +13,12 @@ test('incomplete and foreign currency costs are not silently free or relabelled'
   assert.throws(()=>parseQuote({...response(),summary:{currency:'USD'}}))
   assert.throws(()=>parseQuote(response({costs:{fuel:null}})))
 })
+test('an unpriced vignette stays unknown even for an Italy-only route',()=>{
+  const italy={...response(),summary:{currency:'EUR',countries:['ITA']}}
+  assert.equal(parseQuote(italy).vignette,0)
+  assert.equal(parseQuote({...italy,routes:[{costs:{cash:27,fuel:15},tolls:[{type:'vignette',currency:'EUR'}]}]}).vignette,null)
+  assert.equal(parseQuote({...italy,routes:[{costs:{cash:27,fuel:15},tolls:[{type:'vignette',currency:'USD',cashCost:10}]}]}).vignette,null)
+  assert.equal(parseQuote({...italy,routes:[{costs:{fuel:15,minimumTollCost:27},tolls:[{type:'vignette',currency:'EUR',cashCost:10}]}]}).vignette,null)
+  assert.equal(parseQuote({...italy,routes:[{costs:{cash:27,fuel:15},tolls:[{type:'vignette',currency:'EUR',cashCost:0}]}]}).vignette,0)
+  assert.equal(parseQuote({...italy,routes:[{costs:{cash:27,fuel:15},tolls:[{type:'vignette',currency:'EUR',cashCost:10}]}]}).vignette,10)
+})

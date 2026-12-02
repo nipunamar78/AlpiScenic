@@ -18,7 +18,7 @@ export function parseQuote(raw:unknown){
   const priced=vignetteItems.map(t=>t.currency==='EUR'?(cash!==null?price(t.cashCost):null):null)
   const vignette=priced.length&&priced.every((n):n is number=>n!==null)?priced.reduce((a,b)=>a+b,0):null
   const italyOnly=Array.isArray(summary.countries)&&summary.countries.length===1&&['ITA','IT','Italy'].includes(String(summary.countries[0]))
-  return {fuel,toll,vignette:vignette??(italyOnly?0:null),basis:cash!==null?'cash':minimum!==null?'minimum available rate':'provider route',
+  return {fuel,toll,vignette:vignette??(italyOnly&&vignetteItems.length===0?0:null),basis:cash!==null?'cash':minimum!==null?'minimum available rate':'provider route',
     route:typeof s.name==='string'?s.name:'First returned route',quotedAt:new Date().toISOString(),source:'TollGuru'}
 }
 export type DrivingQuote=ReturnType<typeof parseQuote>

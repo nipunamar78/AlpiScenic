@@ -10,9 +10,12 @@ test('budget reflects itinerary length, lift visits, tier, pass and tolls',()=>{
   assert.deepEqual(budget(days,1,true,7),{Lodging:90,Food:48,'Regional transit':0,'Cable cars':79,Tolls:14})
   assert.equal(budget(days,0,false,0)['Regional transit'],10)
   assert.ok(Object.values(budget([],2,false,12)).every(v=>v===0))
+  assert.equal(budget(places.slice(0,3),1,false,0.1).Tolls,0.3)
+  assert.equal(budget(places.slice(0,3),1,false,1.01).Tolls,3.03)
 })
-test('six offline origins produce destination-specific approach estimates',()=>{
-  assert.equal(origins.length,6)
+test('all offline origins produce destination-specific approach estimates',()=>{
+  assert.equal(origins.length,7)
+  assert.equal(origins[0].name,'Reutlingen')
   for(const origin of origins){
     const estimates=places.map(p=>estimate(origin,p))
     assert.ok(new Set(estimates.map(e=>e.km)).size>1)
